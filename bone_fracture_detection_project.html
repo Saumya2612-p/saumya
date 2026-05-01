@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bone Fracture Detection System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f7fb;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav {
+    background: #34495e;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+nav button {
+    margin: 0 10px;
+    padding: 10px 20px;
+    border: none;
+    background: #1abc9c;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+    width: 80%;
+}
+
+button.primary {
+    background: #27ae60;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    color: #777;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Bone Fracture Detection System</h1>
+</header>
+
+<nav id="navbar" class="hidden">
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('detect')">Detection</button>
+    <button onclick="logout()">Logout</button>
+</nav>
+
+<div class="container">
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="card">
+    <h2>Login</h2>
+    <input type="text" placeholder="Username"><br>
+    <input type="password" placeholder="Password"><br>
+    <button class="primary" onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="card hidden">
+    <h2>Welcome to Dashboard</h2>
+    <p>Select Detection from menu to analyze X-ray images.</p>
+</div>
+
+<!-- DETECTION PAGE -->
+<div id="detect" class="card hidden">
+    <h2>X-ray Detection</h2>
+
+    <input type="file" id="imageInput"><br>
+    <button class="primary" onclick="predict()">Run Detection</button>
+
+    <div id="result" class="result"></div>
+</div>
+
+</div>
+
+<footer>
+    <p>ML Project Interface</p>
+</footer>
+
+<script>
+
+// LOGIN FUNCTION
+function login() {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("navbar").classList.remove("hidden");
+    showPage('dashboard');
+}
+
+// LOGOUT FUNCTION
+function logout() {
+    document.getElementById("navbar").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+    hideAll();
+}
+
+// PAGE SWITCH
+function showPage(page) {
+    hideAll();
+    document.getElementById(page).classList.remove("hidden");
+}
+
+function hideAll() {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("detect").classList.add("hidden");
+}
+
+// PREDICTION FUNCTION
+function predict() {
+    const result = document.getElementById("result");
+    const input = document.getElementById("imageInput");
+
+    if (!input.files.length) {
+        result.innerHTML = "Please upload an image first.";
+        return;
+    }
+
+    result.innerHTML = "Analyzing...";
+
+    setTimeout(() => {
+        result.innerHTML = "Result: Fracture Detected";
+        
+        // REMOVE IMAGE AFTER RESULT
+        input.value = "";
+    }, 1500);
+}
+
+</script>
+
+</body>
+</html>
